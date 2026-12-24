@@ -39,6 +39,12 @@ of the acceleration is left and letting go does **not** brake, until the next la
 The column wraps: X 725 becomes 5. `ClimbWorld.ShortestOffset` measures distances through the side when that is
 shorter. Forgetting it is the classic bug of wrapping worlds.
 
+<table>
+<tr>
+<td align="center"><a href="../media/videos/video-20261224-193206.mp4"><img src="../media/images/ice-trail.png" alt="Ice Trail: sliding up to 120 m (31 s)"></a><br><sub>▶ Ice Trail: sliding up to 120 m (31 s)</sub></td>
+</tr>
+</table>
+
 ## Landing without falling through
 
 At 900 units/s the explorer moves 15 units per step. Testing "is the foot touching the top now?" would miss.
@@ -58,6 +64,15 @@ meteors solid only from above.
 
 An early miss locks the button for 0.35 s, and pressing meanwhile restarts the wait. The first version did not
 restart it, and a test showed that mashing hit 47% of the landings by chance. Now it hits less than 2%.
+
+`ClimbScene` draws the window: a ring closes around the foot and lights up when a press counts.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/countdown.png" alt="Countdown with the controls"><br><sub>Countdown with the controls</sub></td>
+<td align="center"><img src="../media/images/timing-ring.png" alt="The ring lights up: press now"><br><sub>The ring lights up: press now</sub></td>
+</tr>
+</table>
 
 ## A field that can always be climbed
 

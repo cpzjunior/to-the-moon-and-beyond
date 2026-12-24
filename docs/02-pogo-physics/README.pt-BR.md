@@ -39,6 +39,12 @@ aceleração e soltar **não** freia, até o próximo pouso.
 A coluna dá a volta: X 725 vira 5. `ClimbWorld.ShortestOffset` mede distâncias pela lateral quando é mais curto.
 Esquecer isso é o erro clássico de mundos que dão a volta.
 
+<table>
+<tr>
+<td align="center"><a href="../media/videos/video-20261224-193206.mp4"><img src="../media/images/ice-trail.png" alt="Trilha de Gelo: deslizando até 120 m (31 s)"></a><br><sub>▶ Trilha de Gelo: deslizando até 120 m (31 s)</sub></td>
+</tr>
+</table>
+
 ## Pousar sem atravessar
 
 A 900 unidades/s, o explorador anda 15 unidades por passo. Testar "o pé está tocando o topo agora?" falharia.
@@ -58,6 +64,15 @@ tolerância*). Um aperto tardio soma exatamente a velocidade que faltava.
 
 Um erro por antecipação bloqueia o botão por 0,35 s, e apertar nesse tempo reinicia a espera. A primeira versão não
 reiniciava, e um teste mostrou que apertar sem parar acertava 47% dos pousos por acaso. Agora acerta menos de 2%.
+
+`ClimbScene` desenha a janela: um anel se fecha em volta do pé e acende quando o aperto vale.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/countdown.png" alt="Contagem regressiva com os controles"><br><sub>Contagem regressiva com os controles</sub></td>
+<td align="center"><img src="../media/images/timing-ring.png" alt="O anel acendeu: aperte agora"><br><sub>O anel acendeu: aperte agora</sub></td>
+</tr>
+</table>
 
 ## Um campo sempre escalável
 

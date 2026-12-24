@@ -13,10 +13,29 @@
 | Órbita à Deriva | Meteoritos móveis | 170 m | 1,4 m/s | 105 s | 47 s | 68 s |
 | Espaço Profundo | Tudo ao mesmo tempo | 190 m | 1,7 m/s | 110 s | 58 s | 85 s |
 
+<table>
+<tr>
+<td align="center"><a href="../media/videos/video-20261224-193034.mp4"><img src="../media/images/sea-of-tranquility.png" alt="Mar da Tranquilidade: três estrelas (24 s)"></a><br><sub>▶ Mar da Tranquilidade: três estrelas (24 s)</sub></td>
+<td align="center"><a href="../media/videos/video-20261224-193103.mp4"><img src="../media/images/crumble-belt.png" alt="Cinturão Quebradiço: impulsos, rachaduras e uma queda (14 s)"></a><br><sub>▶ Cinturão Quebradiço: impulsos, rachaduras e uma queda (14 s)</sub></td>
+<td align="center"><a href="../media/videos/video-20261224-193206.mp4"><img src="../media/images/ice-trail.png" alt="Trilha de Gelo: deslizando até 120 m (31 s)"></a><br><sub>▶ Trilha de Gelo: deslizando até 120 m (31 s)</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="../media/images/drifting-orbit.png" alt="Órbita à Deriva: meteoritos com jatos se movem"><br><sub>Órbita à Deriva: meteoritos com jatos se movem</sub></td>
+<td align="center"><img src="../media/images/deep-space.png" alt="Espaço Profundo: tudo ao mesmo tempo"><br><sub>Espaço Profundo: tudo ao mesmo tempo</sub></td>
+</tr>
+</table>
+
 O pula-pula nunca muda: o que você aprende na primeira fase vale na última. Dentro de uma fase, `FieldMix.Lerp` mistura
 uma composição fácil com outra mais difícil conforme você sobe. A subida infinita faz o mesmo nos primeiros 300 metros.
 
 Alcançar o queijo dá uma estrela e abre a próxima fase; a velocidade dá as outras. Estrelas e tempos só melhoram.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/adventure.png" alt="Fases, estrelas e melhores tempos"><br><sub>Fases, estrelas e melhores tempos</sub></td>
+<td align="center"><img src="../media/images/result.png" alt="Resultado de uma subida"><br><sub>Resultado de uma subida</sub></td>
+</tr>
+</table>
 
 ## Balanceamento por simulação
 

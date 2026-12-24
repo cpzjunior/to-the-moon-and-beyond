@@ -7,7 +7,8 @@
        checks that GameInfo.Version (shown on the main menu) says the same thing.
     2. Runs every test in Release.
     3. Publishes a self-contained build for each runtime: players do not need to install .NET.
-    4. Adds README.md and LICENSE, zips each build and prints its SHA-256.
+    4. Adds README.md (its images and videos point to GitHub), LICENSE and the font licenses,
+       zips each build and prints its SHA-256.
 
     Output: artifacts/release/<version>/ToTheMoonAndBeyond-<version>-<runtime>.zip
     (the artifacts/ folder is ignored by git).
@@ -53,6 +54,8 @@ function Invoke-Step([string] $Description, [scriptblock] $Command) {
 $root = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $root 'src/ToTheMoonAndBeyond/ToTheMoonAndBeyond.csproj'
 $gameInfo = Join-Path $root 'src/ToTheMoonAndBeyond/GameInfo.cs'
+$fonts = Join-Path $root 'src/ToTheMoonAndBeyond/Content/Fonts'
+$repository = 'cpzjunior/to-the-moon-and-beyond'
 
 # --- 1. Version -----------------------------------------------------------------------------
 [xml] $csproj = Get-Content $project
@@ -90,8 +93,17 @@ foreach ($runtime in $Runtimes) {
         dotnet publish $project -c Release -r $runtime --self-contained true -o $publishDir --nologo
     }
 
-    Copy-Item (Join-Path $root 'README.md') $publishDir
+    # docs/media is not in the package, so the README must load images and videos from GitHub.
+    $readme = Get-Content (Join-Path $root 'README.md') -Raw -Encoding utf8
+    $readme = $readme.Replace('src="docs/media/', "src=`"https://raw.githubusercontent.com/$repository/main/docs/media/")
+    $readme = $readme.Replace('href="docs/media/', "href=`"https://github.com/$repository/blob/main/docs/media/")
+    Set-Content (Join-Path $publishDir 'README.md') $readme -NoNewline -Encoding utf8
     Copy-Item (Join-Path $root 'LICENSE') $publishDir
+
+    # The SIL Open Font License must travel with the fonts.
+    $licenses = Join-Path $publishDir 'licenses'
+    New-Item -ItemType Directory -Path $licenses | Out-Null
+    Copy-Item (Join-Path $fonts 'OFL-*.txt') $licenses
 
     # Debug symbols and XML docs are for developers, not players.
     Get-ChildItem $publishDir -Include '*.pdb', 'ToTheMoonAndBeyond.xml' -Recurse | Remove-Item -Force

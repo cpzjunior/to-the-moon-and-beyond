@@ -23,6 +23,33 @@ the code is fully documented, and the [chapters](#learn-from-the-code) explain w
   mouse or gamepad, fullscreen, 4 menu color themes, timing ring and motion effects.
 - **No art or sound files:** everything is drawn with shapes and synthesized in code.
 
+## Screenshots
+
+<table>
+<tr>
+<td align="center"><img src="docs/media/images/menu.png" alt="Main menu"><br><sub>Main menu</sub></td>
+<td align="center"><img src="docs/media/images/adventure.png" alt="Stages, stars and best times"><br><sub>Stages, stars and best times</sub></td>
+<td align="center"><img src="docs/media/images/timing-ring.png" alt="The ring lights up: press now"><br><sub>The ring lights up: press now</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/images/drifting-orbit.png" alt="Drifting Orbit: meteors with jets move"><br><sub>Drifting Orbit: meteors with jets move</sub></td>
+<td align="center"><img src="docs/media/images/deep-space.png" alt="Deep Space: everything at once"><br><sub>Deep Space: everything at once</sub></td>
+<td align="center"><img src="docs/media/images/result.png" alt="Result of a climb"><br><sub>Result of a climb</sub></td>
+</tr>
+</table>
+
+## Videos
+
+Click an image to open its video. The videos are silent.
+
+<table>
+<tr>
+<td align="center"><a href="docs/media/videos/video-20261224-193034.mp4"><img src="docs/media/images/sea-of-tranquility.png" alt="Sea of Tranquility: three stars (24 s)"></a><br><sub>▶ Sea of Tranquility: three stars (24 s)</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261224-193103.mp4"><img src="docs/media/images/crumble-belt.png" alt="Crumble Belt: boosters, cracks and a fall (14 s)"></a><br><sub>▶ Crumble Belt: boosters, cracks and a fall (14 s)</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261224-193206.mp4"><img src="docs/media/images/ice-trail.png" alt="Ice Trail: sliding up to 120 m (31 s)"></a><br><sub>▶ Ice Trail: sliding up to 120 m (31 s)</sub></td>
+</tr>
+</table>
+
 ## Requirements
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)

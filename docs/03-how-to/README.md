@@ -27,6 +27,12 @@ check that keys and placeholders match and that every character exists in the fo
 Add a property to `GameSettings` (sanitize it), a method to `GameServices` that applies and saves it, and a row to
 `OptionsScene`.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/options.png" alt="Options"><br><sub>Options</sub></td>
+</tr>
+</table>
+
 ## Add a sound
 
 Add a value to `SoundCue`, a recipe in `AudioService` and play it from an event handler
@@ -40,6 +46,17 @@ Add a value to `SoundCue`, a recipe in `AudioService` and play it from an event 
 
 Videos are silent, because MonoGame does not expose the mixed audio. For sound, use OBS Studio. Stop with F3 or close
 the window: the debugger's Stop button can leave a broken file.
+
+A screenshot taken with F2 and a video recorded with F3 (click to open):
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/menu.png" alt="Main menu"><br><sub>Main menu</sub></td>
+<td align="center"><a href="../media/videos/video-20261224-193034.mp4"><img src="../media/images/sea-of-tranquility.png" alt="Sea of Tranquility: three stars (24 s)"></a><br><sub>▶ Sea of Tranquility: three stars (24 s)</sub></td>
+</tr>
+</table>
+
+The files used in these docs are in `docs/media/`.
 
 ## Publish a release
 

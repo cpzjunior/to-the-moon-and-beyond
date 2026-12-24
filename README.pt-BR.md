@@ -24,6 +24,33 @@ o código é todo documentado, e os [capítulos](#aprenda-com-o-código) explica
   controle, tela cheia, 4 temas de cores do menu, anel de tempo e efeitos de movimento.
 - **Sem arquivos de arte ou som:** tudo é desenhado com formas e sintetizado em código.
 
+## Capturas de tela
+
+<table>
+<tr>
+<td align="center"><img src="docs/media/images/menu.png" alt="Menu principal"><br><sub>Menu principal</sub></td>
+<td align="center"><img src="docs/media/images/adventure.png" alt="Fases, estrelas e melhores tempos"><br><sub>Fases, estrelas e melhores tempos</sub></td>
+<td align="center"><img src="docs/media/images/timing-ring.png" alt="O anel acendeu: aperte agora"><br><sub>O anel acendeu: aperte agora</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/images/drifting-orbit.png" alt="Órbita à Deriva: meteoritos com jatos se movem"><br><sub>Órbita à Deriva: meteoritos com jatos se movem</sub></td>
+<td align="center"><img src="docs/media/images/deep-space.png" alt="Espaço Profundo: tudo ao mesmo tempo"><br><sub>Espaço Profundo: tudo ao mesmo tempo</sub></td>
+<td align="center"><img src="docs/media/images/result.png" alt="Resultado de uma subida"><br><sub>Resultado de uma subida</sub></td>
+</tr>
+</table>
+
+## Vídeos
+
+Clique em uma imagem para abrir o vídeo. Os vídeos são mudos.
+
+<table>
+<tr>
+<td align="center"><a href="docs/media/videos/video-20261224-193034.mp4"><img src="docs/media/images/sea-of-tranquility.png" alt="Mar da Tranquilidade: três estrelas (24 s)"></a><br><sub>▶ Mar da Tranquilidade: três estrelas (24 s)</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261224-193103.mp4"><img src="docs/media/images/crumble-belt.png" alt="Cinturão Quebradiço: impulsos, rachaduras e uma queda (14 s)"></a><br><sub>▶ Cinturão Quebradiço: impulsos, rachaduras e uma queda (14 s)</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261224-193206.mp4"><img src="docs/media/images/ice-trail.png" alt="Trilha de Gelo: deslizando até 120 m (31 s)"></a><br><sub>▶ Trilha de Gelo: deslizando até 120 m (31 s)</sub></td>
+</tr>
+</table>
+
 ## Requisitos
 
 - [SDK do .NET 10](https://dotnet.microsoft.com/download)

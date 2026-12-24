@@ -13,10 +13,29 @@
 | Drifting Orbit | Drifting meteors | 170 m | 1.4 m/s | 105 s | 47 s | 68 s |
 | Deep Space | Everything at once | 190 m | 1.7 m/s | 110 s | 58 s | 85 s |
 
+<table>
+<tr>
+<td align="center"><a href="../media/videos/video-20261224-193034.mp4"><img src="../media/images/sea-of-tranquility.png" alt="Sea of Tranquility: three stars (24 s)"></a><br><sub>▶ Sea of Tranquility: three stars (24 s)</sub></td>
+<td align="center"><a href="../media/videos/video-20261224-193103.mp4"><img src="../media/images/crumble-belt.png" alt="Crumble Belt: boosters, cracks and a fall (14 s)"></a><br><sub>▶ Crumble Belt: boosters, cracks and a fall (14 s)</sub></td>
+<td align="center"><a href="../media/videos/video-20261224-193206.mp4"><img src="../media/images/ice-trail.png" alt="Ice Trail: sliding up to 120 m (31 s)"></a><br><sub>▶ Ice Trail: sliding up to 120 m (31 s)</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="../media/images/drifting-orbit.png" alt="Drifting Orbit: meteors with jets move"><br><sub>Drifting Orbit: meteors with jets move</sub></td>
+<td align="center"><img src="../media/images/deep-space.png" alt="Deep Space: everything at once"><br><sub>Deep Space: everything at once</sub></td>
+</tr>
+</table>
+
 The pogo stick never changes: what you learn in the first stage stays true in the last. Inside a stage, `FieldMix.Lerp`
 blends an easy mix into a harder one as you rise. The endless climb does the same during its first 300 meters.
 
 Catching the cheese earns one star and opens the next stage; speed earns the others. Stars and times only improve.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/adventure.png" alt="Stages, stars and best times"><br><sub>Stages, stars and best times</sub></td>
+<td align="center"><img src="../media/images/result.png" alt="Result of a climb"><br><sub>Result of a climb</sub></td>
+</tr>
+</table>
 
 ## Balance by simulation
 

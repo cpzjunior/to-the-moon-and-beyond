@@ -27,3 +27,8 @@ The explorer bounces automatically on meteors; the player steers and times a Sup
 * Progression (stages, stars, simulation results): docs/04-progression/README.ai.md
 * Audio (synthesis, waltz): docs/05-audio/README.ai.md
 * Contribution rules: CONTRIBUTING.ai.md
+
+## Media
+
+* Images (1280x720 PNG, English UI) in docs/media/images/: menu.png, options.png, adventure.png (stages), countdown.png, timing-ring.png, sea-of-tranquility.png, crumble-belt.png, ice-trail.png, drifting-orbit.png, deep-space.png, result.png.
+* Videos (silent 1280x720 MP4) in docs/media/videos/: video-20261224-193034.mp4 (Sea of Tranquility, three-star win), video-20261224-193103.mp4 (Crumble Belt, fall at 43 m), video-20261224-193206.mp4 (Ice Trail, fall at 120 m).
