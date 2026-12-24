@@ -1,0 +1,169 @@
+using System;
+using Microsoft.Xna.Framework;
+using ToTheMoonAndBeyond.Audio;
+using ToTheMoonAndBeyond.Core.Progression;
+using ToTheMoonAndBeyond.Input;
+using ToTheMoonAndBeyond.Localization;
+using ToTheMoonAndBeyond.Rendering;
+using ToTheMoonAndBeyond.Settings;
+
+namespace ToTheMoonAndBeyond.Scenes;
+
+/// <summary>
+/// Everything a scene may use, created once in <see cref="MoonGame"/> (the composition root).
+/// Scenes receive this object instead of reaching for globals, which keeps dependencies visible.
+/// Methods that change settings also apply and save them, so scenes stay simple.
+/// </summary>
+public sealed class GameServices
+{
+    private readonly MoonGame _game;
+    private readonly JsonFileStore<GameSettings> _settingsStore;
+    private readonly JsonFileStore<ClimbProgress> _progressStore;
+
+    /// <summary>Wires the services together.</summary>
+    /// <param name="game">The MonoGame game (window, fullscreen, exit).</param>
+    /// <param name="settings">Loaded settings.</param>
+    /// <param name="settingsStore">Persists the settings.</param>
+    /// <param name="progress">Loaded stars and records.</param>
+    /// <param name="progressStore">Persists the progress.</param>
+    /// <param name="localizer">Translations.</param>
+    /// <param name="audio">Sound effects.</param>
+    /// <param name="music">Menu music.</param>
+    /// <param name="renderer">Drawing.</param>
+    /// <param name="input">Input snapshot.</param>
+    /// <param name="scenes">Scene state machine.</param>
+    public GameServices(
+        MoonGame game,
+        GameSettings settings,
+        JsonFileStore<GameSettings> settingsStore,
+        ClimbProgress progress,
+        JsonFileStore<ClimbProgress> progressStore,
+        Localizer localizer,
+        AudioService audio,
+        MusicService music,
+        Renderer renderer,
+        InputState input,
+        SceneManager scenes)
+    {
+        _game = game;
+        _settingsStore = settingsStore;
+        _progressStore = progressStore;
+        Settings = settings;
+        Progress = progress;
+        Localizer = localizer;
+        Audio = audio;
+        Music = music;
+        Renderer = renderer;
+        Input = input;
+        Scenes = scenes;
+        Backdrop = new Backdrop(renderer.Width, renderer.Height);
+    }
+
+    /// <summary>Player preferences.</summary>
+    public GameSettings Settings { get; }
+
+    /// <summary>Stars and records.</summary>
+    public ClimbProgress Progress { get; }
+
+    /// <summary>Translations.</summary>
+    public Localizer Localizer { get; }
+
+    /// <summary>Sound effects.</summary>
+    public AudioService Audio { get; }
+
+    /// <summary>Menu music.</summary>
+    public MusicService Music { get; }
+
+    /// <summary>Drawing.</summary>
+    public Renderer Renderer { get; }
+
+    /// <summary>Input snapshot.</summary>
+    public InputState Input { get; }
+
+    /// <summary>Scene state machine.</summary>
+    public SceneManager Scenes { get; }
+
+    /// <summary>Animated background shared by the menus, so it doesn't restart between screens.</summary>
+    public Backdrop Backdrop { get; }
+
+    /// <summary>A random seed for a new meteor field.</summary>
+    public static int NewSeed() => Random.Shared.Next();
+
+    /// <summary>Changes the language and saves it.</summary>
+    /// <param name="languageCode">Culture code.</param>
+    public void SetLanguage(string languageCode)
+    {
+        Settings.Language = languageCode;
+        Localizer.SetLanguage(languageCode);
+        SaveSettings();
+    }
+
+    /// <summary>Changes the three volumes, applies and saves them.</summary>
+    /// <param name="master">Overall volume.</param>
+    /// <param name="music">Music volume.</param>
+    /// <param name="sfx">Effects volume.</param>
+    public void SetVolumes(int master, int music, int sfx)
+    {
+        Settings.MasterVolume = Math.Clamp(master, 0, GameSettings.MaxVolume);
+        Settings.MusicVolume = Math.Clamp(music, 0, GameSettings.MaxVolume);
+        Settings.SfxVolume = Math.Clamp(sfx, 0, GameSettings.MaxVolume);
+        Audio.ApplySettings(Settings);
+        Music.ApplySettings(Settings);
+        SaveSettings();
+    }
+
+    /// <summary>Changes the control scheme and saves it.</summary>
+    /// <param name="scheme">New device.</param>
+    public void SetControl(ControlScheme scheme)
+    {
+        Settings.Control = scheme;
+        SaveSettings();
+    }
+
+    /// <summary>Changes the theme, applies and saves it.</summary>
+    /// <param name="theme">New theme.</param>
+    public void SetTheme(ThemeId theme)
+    {
+        Settings.Theme = theme;
+        Renderer.Theme = ThemeCatalog.Get(theme);
+        SaveSettings();
+    }
+
+    /// <summary>Turns motion effects on or off and saves it.</summary>
+    /// <param name="enabled">True to enable screen shake and particles.</param>
+    public void SetVisualEffects(bool enabled)
+    {
+        Settings.VisualEffects = enabled;
+        SaveSettings();
+    }
+
+    /// <summary>Shows or hides the timing ring and saves it.</summary>
+    /// <param name="enabled">True to show it.</param>
+    public void SetTimingGuide(bool enabled)
+    {
+        Settings.TimingGuide = enabled;
+        SaveSettings();
+    }
+
+    /// <summary>Switches between window and fullscreen and saves it.</summary>
+    /// <param name="fullscreen">True for fullscreen.</param>
+    public void SetFullscreen(bool fullscreen)
+    {
+        Settings.Fullscreen = fullscreen;
+        _game.SetFullscreen(fullscreen);
+        SaveSettings();
+    }
+
+    /// <summary>Saves the stars and records.</summary>
+    public void SaveProgress() => _progressStore.Save(Progress);
+
+    /// <summary>Shows or hides the mouse cursor.</summary>
+    /// <param name="visible">True to show it.</param>
+    public void SetMouseVisible(bool visible) => _game.IsMouseVisible = visible;
+
+    /// <summary>Closes the game.</summary>
+    public void Quit() => _game.Exit();
+
+    /// <summary>Writes the settings file.</summary>
+    private void SaveSettings() => _settingsStore.Save(Settings);
+}
