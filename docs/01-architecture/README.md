@@ -49,3 +49,4 @@ updating, replays match, and the bot can ask where a meteor *will* be.
 - Everything is drawn on a virtual 1280x720 screen and scaled with black bars.
 - `settings.json` and `progress.json` live in the user's application data (on Windows,
   `%APPDATA%\ToTheMoonAndBeyond`). They are sanitized on load: a broken file never stops the game.
+  If that folder cannot be used, `SaveFolder` tries the home folder and then a temporary one, with a warning.

@@ -14,10 +14,10 @@ The explorer bounces automatically on meteors; the player steers and times a Sup
 * Timing (`BounceTimer`): press up to 0.12 s before or 0.06 s after landing; mistimed press locks the button 0.35 s and pressing meanwhile restarts the lock.
 * Field (`MeteorField`): seeded, generated ahead; every main-path step is reachable with a plain bounce (tested).
 * Endings (`Climb`): CheeseCaught (altitude reached), Fell (400 units below the peak), CheeseLost (time out).
-* Saves in application data folder `ToTheMoonAndBeyond`: settings.json, progress.json.
+* Saves in the folder chosen by `SaveFolder.Find` (application data, else home, else temporary with an on-screen warning): settings.json, progress.json.
 * Game texts: `Content/Lang/{en,pt-BR,es,it,de}.json`, same keys and placeholders, Latin-1 only (tested). Docs: en, pt-BR, ai.
 * Debug builds: F9 wins, F10 loses. All builds: F2 screenshot, F3 silent video through ffmpeg.
-* Release: `scripts/publish.ps1`; csproj `<Version>` must equal `GameInfo.Version`.
+* Release: `scripts/publish.ps1` (PowerShell 7.4+), one self-contained package per runtime (Windows `.zip`, Linux and macOS `.tar.gz`, each x64 and ARM64), tag `v<version>`; csproj `<Version>` must equal `GameInfo.Version`.
 
 ## Content Index
 

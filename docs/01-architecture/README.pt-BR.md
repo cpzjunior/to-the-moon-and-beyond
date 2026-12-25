@@ -49,3 +49,4 @@ atualizado, as repetições coincidem e o robô pode perguntar onde um meteorito
 - Tudo é desenhado em uma tela virtual de 1280x720 e escalado com barras pretas.
 - `settings.json` e `progress.json` ficam nos dados de aplicativo do usuário (no Windows,
   `%APPDATA%\ToTheMoonAndBeyond`). Eles são corrigidos ao carregar: um arquivo quebrado nunca impede o jogo.
+  Se essa pasta não puder ser usada, `SaveFolder` tenta a pasta do usuário e depois uma temporária, com um aviso.
