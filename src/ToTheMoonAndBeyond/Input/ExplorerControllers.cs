@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Microsoft.Xna.Framework.Input;
 using ToTheMoonAndBeyond.Core;
 using ToTheMoonAndBeyond.Core.Controllers;
@@ -17,6 +18,7 @@ public static class ExplorerControllerFactory
     {
         ControlScheme.Mouse => new MouseExplorerController(input),
         ControlScheme.Gamepad => new GamePadExplorerController(input),
+        ControlScheme.Touch => new TouchExplorerController(input),
         _ => new KeyboardExplorerController(input),
     };
 }
@@ -100,5 +102,31 @@ public sealed class GamePadExplorerController : IExplorerController
         }
 
         return new ExplorerCommand(move, _input.Pressed(Buttons.A));
+    }
+}
+
+/// <summary>
+/// The left thumb steers, from anywhere on its half; a tap anywhere on the other half bounces. The
+/// bounce counts when the finger lands, not when it leaves: the timing is the whole game.
+/// </summary>
+public sealed class TouchExplorerController : IExplorerController
+{
+    private readonly InputState _input;
+
+    /// <summary>Creates the controller.</summary>
+    /// <param name="input">Shared input snapshot.</param>
+    public TouchExplorerController(InputState input)
+    {
+        _input = input;
+    }
+
+    /// <summary>The stick, which is also drawn.</summary>
+    public TouchStick Stick { get; } = new(TouchLayout.IsOnStick);
+
+    /// <inheritdoc />
+    public ExplorerCommand GetCommand(IClimbView climb, float deltaSeconds)
+    {
+        var bounce = _input.Touches.Any(touch => touch.Started && TouchLayout.IsOnBounce(touch.Position));
+        return new ExplorerCommand(Stick.Read(_input.Touches).X, bounce);
     }
 }

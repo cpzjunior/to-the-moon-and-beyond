@@ -52,8 +52,16 @@ Click an image to open its video. The videos are silent.
 
 ## Requirements
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- Windows, Linux or macOS (MonoGame DesktopGL)
+The desktop game only needs the [.NET 10 SDK](https://dotnet.microsoft.com/download). The other
+versions are optional:
+
+| Version | Project | MonoGame | Install besides .NET |
+|---|---|---|---|
+| Desktop (Windows, Linux, macOS) | `src/ToTheMoonAndBeyond` | DesktopGL 3.8.6.1 | Nothing |
+| Browser | `src/ToTheMoonAndBeyond.Web` | WebGL2 3.8.7-preview.1 (a preview) | `wasm-tools` workload |
+| Android 9 or newer | `src/ToTheMoonAndBeyond.Android` | Android 3.8.6.1 | `android` workload, Android SDK and a JDK |
+
+The commands are in [Build the browser and Android versions](docs/03-how-to/README.md#build-the-browser-and-android-versions).
 
 ## Run
 
@@ -65,15 +73,15 @@ dotnet test
 
 ## How to play
 
-| | Keyboard | Mouse | Gamepad |
-|---|---|---|---|
-| Steer | A/D or arrows | Move the pointer | Left stick or D-pad |
-| Super Bounce | Space, W or Up | Left click | A |
-| Menus | Arrows, Enter, Esc | Hover, click, wheel | D-pad, A, B |
-| Pause | Esc or P | — | Start |
-| Fullscreen | F11 or Alt+Enter | — | — |
-| Screenshot | F2 | — | — |
-| Record video (needs ffmpeg) | F3 | — | — |
+| | Keyboard | Mouse | Gamepad | Touch |
+|---|---|---|---|---|
+| Steer | A/D or arrows | Move the pointer | Left stick or D-pad | Left thumb, anywhere on the left half |
+| Super Bounce | Space, W or Up | Left click | A | Tap the right half |
+| Menus | Arrows, Enter, Esc | Hover, click, wheel | D-pad, A, B | Buttons on the screen, or two taps on the row |
+| Pause | Esc or P | — | Start | Button on the right panel |
+| Fullscreen | F11 or Alt+Enter | — | — | — |
+| Screenshot | F2 | — | — | — |
+| Record video (needs ffmpeg) | F3 | — | — | — |
 
 The keyboard is the default; change it in **Options**. A ring closes around the pogo stick when a
 landing is near: press when it lights up. Pressing too early blocks the button for 0.35 s, and

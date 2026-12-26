@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using ToTheMoonAndBeyond.Audio;
 using ToTheMoonAndBeyond.Core;
@@ -104,11 +105,9 @@ public sealed class ClimbScene : Scene
             return;
         }
 
-        if (Input.Pause && _climb.Phase != ClimbPhase.Over)
+        if ((Input.Pause || PauseButtonTapped()) && _climb.Phase != ClimbPhase.Over)
         {
-            _paused = true;
-            _pauseMenu.Select(0);
-            Services.Audio.Play(SoundCue.MenuBack);
+            Pause();
             return;
         }
 
@@ -155,6 +154,7 @@ public sealed class ClimbScene : Scene
         DrawExplorer(renderer);
         _effects.DrawTexts(renderer);
         _hud.Draw(renderer, _climb);
+        DrawTouchControls(renderer);
         DrawMessages(renderer);
 
         if (GameInfo.IsDebugBuild)
@@ -168,6 +168,42 @@ public sealed class ClimbScene : Scene
             ScreenDrawing.DrawTitle(renderer, Text.Get("pause.title"), 180f);
             _pauseMenu.Draw(renderer);
         }
+    }
+
+    /// <summary>Opens the pause menu, unless the climb is over or already paused.</summary>
+    public void Pause()
+    {
+        if (_paused || _climb.Phase == ClimbPhase.Over)
+        {
+            return;
+        }
+
+        _paused = true;
+        _pauseMenu.Select(0);
+        Services.Audio.Play(SoundCue.MenuBack);
+    }
+
+    /// <summary>True on the frame a finger taps the pause button.</summary>
+    private bool PauseButtonTapped() => Input.Touches.Any(touch => touch.Started && TouchLayout.IsOnPause(touch.Position));
+
+    /// <summary>The pause button and, only while a finger is down, the stick.</summary>
+    private void DrawTouchControls(Renderer renderer)
+    {
+        if (Services.Settings.Control != ControlScheme.Touch && !Input.UsingTouch)
+        {
+            return;
+        }
+
+        if (!_paused && _player is TouchExplorerController { Stick: { IsHeld: true } stick })
+        {
+            DrawRing(renderer, stick.Center, TouchStick.Radius, Color.White * 0.3f, 4f);
+            renderer.FillCircle(stick.Finger, 24f, Color.White * 0.3f);
+        }
+
+        var theme = renderer.Theme;
+        renderer.FillCircle(TouchLayout.Pause, TouchLayout.PauseRadius, theme.TextDim * 0.4f);
+        renderer.FillRect(TouchLayout.Pause.X - 10f, TouchLayout.Pause.Y - 11f, 7f, 22f, theme.Text);
+        renderer.FillRect(TouchLayout.Pause.X + 3f, TouchLayout.Pause.Y - 11f, 7f, 22f, theme.Text);
     }
 
     /// <summary>

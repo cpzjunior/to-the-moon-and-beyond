@@ -32,7 +32,7 @@ public sealed class OptionsScene : Scene
 
         _controlItem = new ChoiceItem<ControlScheme>(
             () => Text.Get("options.control"),
-            Enum.GetValues<ControlScheme>(),
+            services.Platform.ControlSchemes,
             () => settings.Control,
             Services.SetControl,
             FormatScheme);
@@ -70,14 +70,19 @@ public sealed class OptionsScene : Scene
                 () => Text.Get("options.sfxVolume"),
                 () => settings.SfxVolume,
                 value => Services.SetVolumes(settings.MasterVolume, settings.MusicVolume, value)))
-            .Add(_controlItem)
-            .Add(new ChoiceItem<bool>(
+            .Add(_controlItem);
+
+        if (services.Platform.HasWindow)
+        {
+            _menu.Add(new ChoiceItem<bool>(
                 () => Text.Get("options.display"),
                 OnOff,
                 () => settings.Fullscreen,
                 Services.SetFullscreen,
-                fullscreen => Text.Get(fullscreen ? "display.fullscreen" : "display.windowed")))
-            .Add(new ChoiceItem<ThemeId>(
+                fullscreen => Text.Get(fullscreen ? "display.fullscreen" : "display.windowed")));
+        }
+
+        _menu.Add(new ChoiceItem<ThemeId>(
                 () => Text.Get("options.theme"),
                 Enum.GetValues<ThemeId>(),
                 () => settings.Theme,
@@ -103,7 +108,7 @@ public sealed class OptionsScene : Scene
         _menu.Draw(renderer);
 
         ScreenDrawing.DrawFooter(renderer, ContextHelp(), 610f);
-        ScreenDrawing.DrawFooter(renderer, Text.Get("menu.hint"));
+        ScreenDrawing.DrawFooter(renderer, Services.Hint("menu.hint"));
     }
 
     /// <summary>Explains the highlighted row when it needs explaining; otherwise the controls.</summary>
@@ -123,6 +128,7 @@ public sealed class OptionsScene : Scene
         {
             ControlScheme.Mouse => "control.help.mouse",
             ControlScheme.Gamepad => "control.help.gamepad",
+            ControlScheme.Touch => "control.help.touch",
             _ => "control.help.keyboard",
         });
     }
@@ -134,6 +140,7 @@ public sealed class OptionsScene : Scene
         {
             ControlScheme.Mouse => "control.mouse",
             ControlScheme.Gamepad => "control.gamepad",
+            ControlScheme.Touch => "control.touch",
             _ => "control.keyboard",
         });
 

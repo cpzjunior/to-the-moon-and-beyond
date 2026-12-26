@@ -4,6 +4,7 @@ using ToTheMoonAndBeyond.Audio;
 using ToTheMoonAndBeyond.Core.Progression;
 using ToTheMoonAndBeyond.Input;
 using ToTheMoonAndBeyond.Localization;
+using ToTheMoonAndBeyond.Platform;
 using ToTheMoonAndBeyond.Rendering;
 using ToTheMoonAndBeyond.Settings;
 
@@ -22,6 +23,7 @@ public sealed class GameServices
 
     /// <summary>Wires the services together.</summary>
     /// <param name="game">The MonoGame game (window, fullscreen, exit).</param>
+    /// <param name="platform">What this system can do.</param>
     /// <param name="settings">Loaded settings.</param>
     /// <param name="settingsStore">Persists the settings.</param>
     /// <param name="progress">Loaded stars and records.</param>
@@ -34,6 +36,7 @@ public sealed class GameServices
     /// <param name="scenes">Scene state machine.</param>
     public GameServices(
         MoonGame game,
+        IGamePlatform platform,
         GameSettings settings,
         JsonFileStore<GameSettings> settingsStore,
         ClimbProgress progress,
@@ -46,6 +49,7 @@ public sealed class GameServices
         SceneManager scenes)
     {
         _game = game;
+        Platform = platform;
         _settingsStore = settingsStore;
         _progressStore = progressStore;
         Settings = settings;
@@ -57,7 +61,15 @@ public sealed class GameServices
         Input = input;
         Scenes = scenes;
         Backdrop = new Backdrop(renderer.Width, renderer.Height);
+
+        if (platform.DefaultControl == ControlScheme.Touch)
+        {
+            input.ExpectTouch();
+        }
     }
+
+    /// <summary>What this system can do.</summary>
+    public IGamePlatform Platform { get; }
 
     /// <summary>Player preferences.</summary>
     public GameSettings Settings { get; }
@@ -88,6 +100,13 @@ public sealed class GameServices
 
     /// <summary>A random seed for a new meteor field.</summary>
     public static int NewSeed() => Random.Shared.Next();
+
+    /// <summary>
+    /// A hint about which key to press, or its touch version ("tap...") while the player is
+    /// using a finger.
+    /// </summary>
+    /// <param name="key">Translation key; the touch version is <c>key.touch</c>.</param>
+    public string Hint(string key) => Localizer.Get(Input.UsingTouch ? key + ".touch" : key);
 
     /// <summary>Changes the language and saves it.</summary>
     /// <param name="languageCode">Culture code.</param>
@@ -162,7 +181,7 @@ public sealed class GameServices
     public void SetMouseVisible(bool visible) => _game.IsMouseVisible = visible;
 
     /// <summary>Closes the game.</summary>
-    public void Quit() => _game.Exit();
+    public void Quit() => Platform.Quit(_game);
 
     /// <summary>Writes the settings file.</summary>
     private void SaveSettings() => _settingsStore.Save(Settings);

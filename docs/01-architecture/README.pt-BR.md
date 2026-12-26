@@ -11,6 +11,7 @@ O jogo é um projeto dividido em pastas. Uma regra sustenta tudo: **`Core/` não
 | `Scenes/` | Telas e o fluxo entre elas | Controllers ou páginas |
 | `Rendering/`, `UI/`, `Audio/` | O que se vê e ouve | Views |
 | `Input/`, `Settings/`, `Localization/` | Dispositivos, arquivos, textos | Infraestrutura |
+| `Platform/` | O que muda entre desktop, navegador e Android | Infraestrutura |
 | `MoonGame.cs` | Cria e conecta tudo | Composition root |
 
 As dependências apontam só para dentro do Core. Por isso os testes jogam centenas de subidas em
@@ -29,9 +30,27 @@ manteria viva uma cena morta e tocaria cada som duas vezes.
 
 ## Controladores
 
-Teclado, mouse, controle e o robô dos testes implementam `IExplorerController` e devolvem um
+Teclado, mouse, controle, toque e o robô dos testes implementam `IExplorerController` e devolvem um
 `ExplorerCommand` (direção e botão). Eles recebem um `IClimbView` somente leitura e nunca movem o
 explorador: o `Core` aplica os mesmos limites a todos. Este é o padrão **Strategy**.
+
+## Um jogo, várias plataformas
+
+`Platform/IGamePlatform.cs` lista tudo o que muda entre os sistemas: onde ficam os saves, se o
+jogo pode fechar, se ele roda em uma janela, quais controles existem. As cenas fazem
+perguntas ("posso sair?") e nunca verificam em que sistema estão.
+
+| Projeto | Classe de plataforma | Saves | Fica de fora |
+|---|---|---|---|
+| `src/ToTheMoonAndBeyond` | `DesktopPlatform` | Arquivos | — |
+| `src/ToTheMoonAndBeyond.Web` | `WebPlatform` | `localStorage` do navegador | Capturas, "Sair" |
+| `src/ToTheMoonAndBeyond.Android` | `AndroidPlatform` | Arquivos do aplicativo | Capturas, opções de janela |
+
+Os projetos web e Android incluem os arquivos do projeto de desktop, em vez de referenciar uma
+biblioteca, porque cada um compila com um pacote diferente do MonoGame.
+
+O toque segue a mesma ideia: `TouchStick` transforma um dedo em direção e não sabe nada de meteoritos. Um
+salto conta quando o dedo encosta, então um toque é tão preciso quanto uma tecla.
 
 ## Regras são dados
 

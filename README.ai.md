@@ -16,7 +16,8 @@ The explorer bounces automatically on meteors; the player steers and times a Sup
 * Endings (`Climb`): CheeseCaught (altitude reached), Fell (400 units below the peak), CheeseLost (time out).
 * Saves in the folder chosen by `SaveFolder.Find` (application data, else home, else temporary with an on-screen warning): settings.json, progress.json.
 * Game texts: `Content/Lang/{en,pt-BR,es,it,de}.json`, same keys and placeholders, Latin-1 only (tested). Docs: en, pt-BR, ai.
-* Debug builds: F9 wins, F10 loses. All builds: F2 screenshot, F3 silent video through ffmpeg.
+* Debug builds: F9 wins, F10 loses. All builds: F2 screenshot, F3 silent video through ffmpeg. Touch: left half steers (floating stick), a tap on the right half bounces; pause button on the right panel.
+* Platforms: desktop (`src/ToTheMoonAndBeyond`), browser (`src/ToTheMoonAndBeyond.Web`) and Android (`src/ToTheMoonAndBeyond.Android`) share the source files; differences are behind `Platform/IGamePlatform.cs`. The last two are not in the solution and need .NET workloads. With touch, menus draw a directional pad, a confirm and a back button (`Rendering/TouchLayout.cs`, `UI/Menu.cs`) and a tap only selects a row; a second tap activates it. `IGamePlatform.Quit` closes the game (Android asks first and ends its process, because MonoGame's `Exit` only sends it to the background).
 * Release: `scripts/publish.ps1` (PowerShell 7.4+), one self-contained package per runtime (Windows `.zip`, Linux and macOS `.tar.gz`, each x64 and ARM64), tag `v<version>`; csproj `<Version>` must equal `GameInfo.Version`.
 
 ## Content Index

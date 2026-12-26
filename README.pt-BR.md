@@ -53,8 +53,16 @@ Clique em uma imagem para abrir o vídeo. Os vídeos são mudos.
 
 ## Requisitos
 
-- [SDK do .NET 10](https://dotnet.microsoft.com/download)
-- Windows, Linux ou macOS (MonoGame DesktopGL)
+O jogo de desktop só precisa do [.NET 10 SDK](https://dotnet.microsoft.com/download). As outras
+versões são opcionais:
+
+| Versão | Projeto | MonoGame | O que instalar além do .NET |
+|---|---|---|---|
+| Desktop (Windows, Linux, macOS) | `src/ToTheMoonAndBeyond` | DesktopGL 3.8.6.1 | Nada |
+| Navegador | `src/ToTheMoonAndBeyond.Web` | WebGL2 3.8.7-preview.1 (uma prévia) | Workload `wasm-tools` |
+| Android 9 ou mais novo | `src/ToTheMoonAndBeyond.Android` | Android 3.8.6.1 | Workload `android`, Android SDK e um JDK |
+
+Os comandos estão em [Gerar as versões de navegador e Android](docs/03-how-to/README.pt-BR.md#gerar-as-versões-de-navegador-e-android).
 
 ## Executar
 
@@ -66,15 +74,15 @@ dotnet test
 
 ## Como jogar
 
-| | Teclado | Mouse | Controle |
-|---|---|---|---|
-| Mover | A/D ou setas | Mover o ponteiro | Analógico esquerdo ou direcional |
-| Super Bounce | Espaço, W ou Cima | Clique esquerdo | A |
-| Menus | Setas, Enter, Esc | Passar, clicar, roda | Direcional, A, B |
-| Pausa | Esc ou P | — | Start |
-| Tela cheia | F11 ou Alt+Enter | — | — |
-| Captura de tela | F2 | — | — |
-| Gravar vídeo (requer ffmpeg) | F3 | — | — |
+| | Teclado | Mouse | Controle | Toque |
+|---|---|---|---|---|
+| Mover | A/D ou setas | Mover o ponteiro | Analógico esquerdo ou direcional | Polegar esquerdo, em qualquer ponto da metade esquerda |
+| Super Bounce | Espaço, W ou Cima | Clique esquerdo | A | Toque na metade direita |
+| Menus | Setas, Enter, Esc | Passar, clicar, roda | Direcional, A, B | Botões na tela, ou dois toques na linha |
+| Pausa | Esc ou P | — | Start | Botão no painel da direita |
+| Tela cheia | F11 ou Alt+Enter | — | — | — |
+| Captura de tela | F2 | — | — | — |
+| Gravar vídeo (requer ffmpeg) | F3 | — | — | — |
 
 O padrão é o teclado; mude em **Opções**. Um anel se fecha em volta do pula-pula quando o pouso está
 próximo: aperte quando ele acender. Apertar cedo demais bloqueia o botão por 0,35 s, e apertar de novo

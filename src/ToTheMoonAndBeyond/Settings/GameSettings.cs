@@ -15,6 +15,9 @@ public enum ControlScheme
 
     /// <summary>Left stick or D-pad to steer; A to bounce.</summary>
     Gamepad,
+
+    /// <summary>Left thumb to steer; a tap on the right side to bounce.</summary>
+    Touch,
 }
 
 /// <summary>Colors of the menus and texts. The actual colors live in <c>Rendering/Themes.cs</c>.</summary>

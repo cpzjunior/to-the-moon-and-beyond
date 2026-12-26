@@ -146,8 +146,10 @@ public class JsonFileStoreTests : IDisposable
 
     private string FilePath(string name) => Path.Combine(_directory, name);
 
+    private FileSaves Storage() => new(new SaveFolder(_directory, IsTemporary: false));
+
     private JsonFileStore<GameSettings> SettingsStore() =>
-        new(FilePath("settings.json"), settings => settings.Sanitize(LanguageCatalog.Codes));
+        new(Storage(), "settings.json", settings => settings.Sanitize(LanguageCatalog.Codes));
 
     public void Dispose()
     {
@@ -221,7 +223,7 @@ public class JsonFileStoreTests : IDisposable
     [Fact]
     public void Progress_round_trip_keeps_stars_times_and_the_endless_record()
     {
-        var store = new JsonFileStore<ClimbProgress>(FilePath("progress.json"), progress => progress.Sanitize());
+        var store = new JsonFileStore<ClimbProgress>(Storage(), "progress.json", progress => progress.Sanitize());
         var progress = new ClimbProgress { EndlessBestMeters = 321 };
         progress.Stages[StageId.Tranquility] = new StageRecord { Stars = 2, BestSeconds = 25.5f };
         store.Save(progress);
@@ -283,7 +285,7 @@ public class SaveFolderTests : IDisposable
     public void Without_any_place_saves_are_temporary_but_still_work()
     {
         var folder = SaveFolder.Choose(new[] { () => string.Empty }, Place("temporary"));
-        var store = new JsonFileStore<GameSettings>(folder.PathOf("settings.json"));
+        var store = new JsonFileStore<GameSettings>(new FileSaves(folder), "settings.json");
 
         store.Save(new GameSettings { MusicVolume = 10 });
 

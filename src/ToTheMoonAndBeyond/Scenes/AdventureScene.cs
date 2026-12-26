@@ -61,7 +61,7 @@ public sealed class AdventureScene : Scene
             DrawDetails(renderer, StageCatalog.All[_menu.SelectedIndex]);
         }
 
-        ScreenDrawing.DrawFooter(renderer, Text.Get("menu.hint"), 682f);
+        ScreenDrawing.DrawFooter(renderer, Services.Hint("menu.hint"), 682f);
     }
 
     /// <summary>What is new in the highlighted stage, its stars and the times to beat.</summary>
